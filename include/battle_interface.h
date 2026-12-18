@@ -3,6 +3,12 @@
 
 #include "battle_controllers.h"
 
+// constants
+#ifndef TILE_TO_PIXELS
+#define TILE_TO_PIXELS(t)  ((t) ? (t * 8) : 0)
+#define PIXELS_TO_TILES(p) ((p) ? (p / 8) : 0)
+#endif
+
 // used for sBattlerCoords and sBattlerHealthboxCoords
 enum BattleCoordTypes
 {
