@@ -201,6 +201,8 @@ static void AddMiscMenuAction(u8 action)
 
 static void BuildNormalMiscMenu(void)
 {
+    AddMiscMenuAction(MENU_ACTION_POKEVIAL);
+    AddMiscMenuAction(MENU_ACTION_PC);
     AddMiscMenuAction(MENU_ACTION_CURRENT_VERSION);
 }
 
