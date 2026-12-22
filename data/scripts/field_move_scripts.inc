@@ -1,3 +1,4 @@
+
 @ Interact with cuttable tree
 EventScript_CutTree::
 	lockall
@@ -474,3 +475,62 @@ Text_MonUsedRockClimb:
 Text_CantRockClimb:
 	.string "The cliff is steep.\n"
 	.string "A Pokémon may be able to climb it.$"
+
+EventScript_DisableAutoRun::
+    msgbox AutoRunDisabled MSGBOX_SIGN
+    end
+AutoRunDisabled:
+    .string "Auto Run {COLOR RED}disabled{COLOR DARK_GRAY}.$"
+    
+EventScript_EnableAutoRun::
+    msgbox AutoRunEnabled MSGBOX_SIGN
+    end
+AutoRunEnabled:
+    .string "Auto Run {COLOR GREEN}enabled{COLOR DARK_GRAY}.$"
+
+EventScript_DisableFollowers::
+	callnative RemoveFollowingPokemon
+    msgbox FollowersDisabled MSGBOX_SIGN
+    end
+FollowersDisabled:
+    .string "Followers {COLOR RED}disabled{COLOR DARK_GRAY}.$"
+    
+EventScript_EnableFollowers::
+	callnative UpdateFollowingPokemon
+    msgbox FollowersEnabled MSGBOX_SIGN
+    end
+FollowersEnabled:
+    .string "Followers {COLOR GREEN}enabled{COLOR DARK_GRAY}.$"
+
+EventScript_DisableInfiniteRepel::
+    msgbox InfiniteRepelDisabled MSGBOX_SIGN
+    end
+InfiniteRepelDisabled:
+    .string "Infinite Repel {COLOR RED}disabled{COLOR DARK_GRAY}.$"
+    
+EventScript_EnableInfiniteRepel::
+    msgbox InfiniteRepelEnabled MSGBOX_SIGN
+    end
+InfiniteRepelEnabled:
+    .string "Infinite Repel {COLOR GREEN}enabled{COLOR DARK_GRAY}.$"
+
+EventScript_NoWildMonsFound::
+    msgbox NoWildMonsFound MSGBOX_SIGN
+    end
+NoWildMonsFound:
+    .string "There are no wild Pokémon in this area!$"
+
+EventScript_CurrentVersion::
+	lock
+	msgbox EventScript_CurrentVersion_Text_0
+	release
+	end
+
+
+EventScript_CurrentVersion_Text_0:
+	.string "Current Version: Beta 1.1.0\n"
+	.string "the Innate update.\p"
+	.string "This is a work in progress, so expect\n"
+	.string "bugs and incomplete features.\p"
+	.string "Please report any bugs you find to the\n"
+	.string "development team.$"

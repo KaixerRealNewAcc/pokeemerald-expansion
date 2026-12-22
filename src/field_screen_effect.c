@@ -44,6 +44,8 @@
 #include "fldeff.h"
 #include "battle.h"
 
+#include "misc_menu.h"
+
 static void Task_ExitNonAnimDoor(u8);
 static void Task_ExitNonDoor(u8);
 static void Task_DoContestHallWarp(u8);
@@ -488,6 +490,29 @@ bool8 FieldCB_ReturnToFieldOpenStartMenu(void)
     ShowReturnToFieldStartMenu();
     return FALSE;
 }
+
+static void Task_WaitForFadeShowMiscMenu(u8 taskId)
+{
+    if (WaitForWeatherFadeIn() == TRUE)
+    {
+        DestroyTask(taskId);
+        CreateTask(Task_ShowMiscMenu, 80);
+    }
+}
+
+void ReturnToFieldOpenMiscMenu(void)
+{
+    FadeInFromBlack();
+    CreateTask(Task_WaitForFadeShowMiscMenu, 0x50);
+    LockPlayerFieldControls();
+}
+
+bool8 FieldCB_ReturnToFieldOpenMiscMenu(void)
+{
+    ShowReturnToFieldMiscMenu();
+    return FALSE;
+}
+
 
 static void Task_ReturnToFieldNoScript(u8 taskId)
 {

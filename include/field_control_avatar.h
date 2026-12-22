@@ -6,6 +6,7 @@ struct FieldInput
     bool8 pressedAButton:1;
     bool8 checkStandardWildEncounter:1;
     bool8 pressedStartButton:1;
+    bool8 pressedLButton:1;
     bool8 pressedSelectButton:1;
     bool8 heldDirection:1;
     bool8 heldDirection2:1;

@@ -64,6 +64,7 @@ static void FillMenuTilemapBufferRect(u32 bg, u16 tileNum, u8 x, u8 y, u8 width,
 static void Task_SmoothBlendLayers(u8 taskId);
 
 static EWRAM_DATA u8 sStartMenuWindowId = 0;
+static EWRAM_DATA u8 sMiscMenuWindowId = 0;
 static EWRAM_DATA u8 sMapNamePopupWindowId = 0;
 static EWRAM_DATA u8 sSecondaryPopupWindowId = 0;
 static EWRAM_DATA struct Menu sMenu = {0};
@@ -143,6 +144,7 @@ void InitStandardTextBoxWindows(void)
     ResetNameboxData();
     InitWindows(sStandardTextBox_WindowTemplates);
     sStartMenuWindowId = WINDOW_NONE;
+    sMiscMenuWindowId = WINDOW_NONE;
     sMapNamePopupWindowId = WINDOW_NONE;
     if (OW_POPUP_GENERATION == GEN_5)
         sSecondaryPopupWindowId = WINDOW_NONE;
@@ -397,9 +399,21 @@ u8 AddStartMenuWindow(u8 numActions)
     return sStartMenuWindowId;
 }
 
+u8 AddMiscMenuWindow(u8 numActions)
+{
+    if (sMiscMenuWindowId == WINDOW_NONE)
+        sMiscMenuWindowId = AddWindowParameterized(0, 1, 1, 13, (numActions * 2) + 2, 15, 0x139);
+    return sMiscMenuWindowId;
+}
+
 u8 GetStartMenuWindowId(void)
 {
     return sStartMenuWindowId;
+}
+
+u8 GetMiscMenuWindowId(void)
+{
+    return sMiscMenuWindowId;
 }
 
 void RemoveStartMenuWindow(void)
@@ -408,6 +422,15 @@ void RemoveStartMenuWindow(void)
     {
         RemoveWindow(sStartMenuWindowId);
         sStartMenuWindowId = WINDOW_NONE;
+    }
+}
+
+void RemoveMiscMenuWindow(void)
+{
+    if (sMiscMenuWindowId != WINDOW_NONE)
+    {
+        RemoveWindow(sMiscMenuWindowId);
+        sMiscMenuWindowId = WINDOW_NONE;
     }
 }
 

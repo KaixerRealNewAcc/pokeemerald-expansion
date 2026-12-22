@@ -45,6 +45,8 @@
 #include "constants/songs.h"
 #include "constants/trainer_hill.h"
 
+#include "misc_menu.h"
+
 static EWRAM_DATA u8 sWildEncounterImmunitySteps = 0;
 static EWRAM_DATA u16 sPrevMetatileBehavior = 0;
 
@@ -90,6 +92,7 @@ void FieldClearPlayerInput(struct FieldInput *input)
     input->pressedAButton = FALSE;
     input->checkStandardWildEncounter = FALSE;
     input->pressedStartButton = FALSE;
+    input->pressedLButton = FALSE;
     input->pressedSelectButton = FALSE;
     input->heldDirection = FALSE;
     input->heldDirection2 = FALSE;
@@ -114,6 +117,8 @@ void FieldGetPlayerInput(struct FieldInput *input, u16 newKeys, u16 heldKeys)
         {
             if (newKeys & START_BUTTON)
                 input->pressedStartButton = TRUE;
+            if (newKeys & L_BUTTON)
+                input->pressedLButton = TRUE;
             if (newKeys & SELECT_BUTTON)
                 input->pressedSelectButton = TRUE;
             if (newKeys & A_BUTTON)
@@ -223,11 +228,20 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     }
     if (input->pressedAButton && TrySetupDiveDownScript() == TRUE)
         return TRUE;
+
     if (input->pressedStartButton)
     {
         FlagSet(FLAG_OPENED_START_MENU);
         PlaySE(SE_WIN_OPEN);
         ShowStartMenu();
+        return TRUE;
+    }
+
+    //Misc Menu
+    if (input->pressedLButton)
+    {
+        PlaySE(SE_WIN_OPEN);
+        ShowMiscMenu();
         return TRUE;
     }
 
