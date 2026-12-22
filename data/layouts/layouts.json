@@ -9333,6 +9333,16 @@
       "secondary_tileset": "gTileset_Petalburg",
       "border_filepath": "data/layouts/PetalburgGrotto/border.bin",
       "blockdata_filepath": "data/layouts/PetalburgGrotto/map.bin"
+    },
+    {
+      "id": "LAYOUT_WOODS_GROTTO",
+      "name": "WoodsGrotto_Layout",
+      "width": 8,
+      "height": 6,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/WoodsGrotto/border.bin",
+      "blockdata_filepath": "data/layouts/WoodsGrotto/map.bin"
     }
   ]
 }

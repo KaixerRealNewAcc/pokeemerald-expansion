@@ -1,0 +1,26 @@
+{
+  "id": "MAP_WOODS_GROTTO",
+  "name": "WoodsGrotto",
+  "layout": "LAYOUT_WOODS_GROTTO",
+  "music": "MUS_PETALBURG_WOODS",
+  "region_map_section": "MAPSEC_WOODS_GROTTO",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_PETALBURG_WOODS",
+      "offset": -30,
+      "direction": "right"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": []
+}

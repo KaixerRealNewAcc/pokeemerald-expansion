@@ -52,4 +52,6 @@
 #define I_ORAS_DOWSING_COLOR_FAST   RGB2GBA(255, 255, 40)
 #define I_ORAS_DOWSING_COLOR_FASTER RGB_RED
 
+#define PORYDEX_MOVES            TRUE       //If true Porydex will build as intended untill TMs/HMs are fixed in porydex.
+
 #endif // GUARD_CONFIG_ITEM_H

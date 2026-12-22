@@ -1052,6 +1052,10 @@ enum __attribute__((packed)) Item
     ITEM_TATSUGIRINITE = 872,
     ITEM_GLIMMORANITE = 873,
 
+    //Custom Items
+    ITEM_ENDLESS_CANDY = 874,
+    ITEM_CANDY_BAG = 875,
+
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };

@@ -1629,6 +1629,10 @@
     },
     {
       "id": "MAPSEC_PETALBURG_GROTTO"
+    },
+    {
+      "id": "MAPSEC_WOODS_GROTTO",
+      "name": "Woods Grotto"
     }
   ]
 }

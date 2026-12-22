@@ -2498,12 +2498,12 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
 #if P_FAMILY_PANCHAM
     [SPECIES_PANCHAM] =
     {
-        .baseHP        = 67,
+        .baseHP        = 72,
         .baseAttack    = 82,
         .baseDefense   = 62,
-        .baseSpeed     = 43,
+        .baseSpeed     = 53,
         .baseSpAttack  = 46,
-        .baseSpDefense = 48,
+        .baseSpDefense = 58,
         .types = MON_TYPES(TYPE_FIGHTING),
         .catchRate = 220,
         .expYield = 70,
