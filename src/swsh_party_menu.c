@@ -211,7 +211,7 @@ enum {
     PARTYWIN_COUNT,
 };
 
-#define MON_IDLE_ANIM_FRAMES  300               // Frames before the mon animation loops - see SWSH_PARTY_MON_IDLE_ANIMS
+#define MON_IDLE_ANIM_FRAMES  600               // Frames before the mon animation loops - see SWSH_PARTY_MON_IDLE_ANIMS
 
 #define STATUS_ICONS_FADE_LEVELS    16  // 0 = opaque, STATUS_ICONS_FADE_LEVELS = fully transparent
 #define STATUS_ICONS_FADE_FRAMES    48
