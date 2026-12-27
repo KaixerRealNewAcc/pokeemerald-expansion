@@ -7892,7 +7892,7 @@ static bool32 IsBarPromptCurrent(const u8 *text)
     return sMonSummaryScreen->promptCached && sMonSummaryScreen->promptText == text;
 }
 
-static void aaaPrintBarPrompt(const u8 *text)
+static void PrintBarPrompt(const u8 *text)
 {
     if (IsBarPromptCurrent(text))
     {

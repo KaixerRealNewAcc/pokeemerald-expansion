@@ -1745,3 +1745,5 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 
 	.include "data/maps/WoodsGrotto/scripts.inc"
 	.include "data/scripts/bxpy.inc" 
+
+	.include "data/maps/DewfordTown_Mart/scripts.inc"
