@@ -217,6 +217,7 @@
 #define CHAR_STATUS_FRZ    0x1C
 #define CHAR_STATUS_BRN    0x1D
 #define CHAR_STATUS_FBT    0x1E
+#define CHAR_LVL_BW        0x1F
 #define CHAR_EMOJI_HEART   0xE7
 // end bwBattleUI
 

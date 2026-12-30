@@ -460,9 +460,9 @@ void BattleUI_UpdateHealthboxHPText(u32 spriteId, s32 currHp, s32 maxHp)
         if (!gBattleSpritesDataPtr->battlerData[battler].hpNumbersNoBars)
             return;
 
-        BattleUI_CopyElementToSprite(spriteId,  sBWBattleUI_HPBoxEndFrames + TILE_TO_PIXELS(1), 20, BUI_FILL_ELEMENT(4));
-        BattleUI_CopyElementToSprite(spriteId2, sBWBattleUI_HPBoxEndFrames + TILE_TO_PIXELS(1), 16, BUI_FILL_ELEMENT(6));
-        BattleUI_CopyElementToSprite(sprite->hMain_HealthBarSpriteId, sBWBattleUI_HPBoxEndFrames, 0, BUI_FILL_ELEMENT(8));
+        //BattleUI_CopyElementToSprite(spriteId,  sBWBattleUI_HPBoxEndFrames + TILE_TO_PIXELS(1), 20, BUI_FILL_ELEMENT(4));
+        //BattleUI_CopyElementToSprite(spriteId2, sBWBattleUI_HPBoxEndFrames + TILE_TO_PIXELS(1), 16, BUI_FILL_ELEMENT(6));
+        //BattleUI_CopyElementToSprite(sprite->hMain_HealthBarSpriteId, sBWBattleUI_HPBoxEndFrames, 0, BUI_FILL_ELEMENT(8));
     }
     else
     {
@@ -501,8 +501,8 @@ void BattleUI_UpdateHpBarText(void)
 
         gBattleSpritesDataPtr->battlerData[i].hpNumbersNoBars ^= 1;
 
-        BattleUI_CopyElementToSprite(boxSpriteId,                           sBWBattleUI_HPBoxEndFrames + TILE_TO_PIXELS(1), 20, BUI_FILL_ELEMENT(4));
-        BattleUI_CopyElementToSprite(gSprites[boxSpriteId].oam.affineParam, sBWBattleUI_HPBoxEndFrames + TILE_TO_PIXELS(1), 16, BUI_FILL_ELEMENT(6));
+       // BattleUI_CopyElementToSprite(boxSpriteId,                           sBWBattleUI_HPBoxEndFrames + TILE_TO_PIXELS(1), 20, BUI_FILL_ELEMENT(4));
+        //BattleUI_CopyElementToSprite(gSprites[boxSpriteId].oam.affineParam, sBWBattleUI_HPBoxEndFrames + TILE_TO_PIXELS(1), 16, BUI_FILL_ELEMENT(6));
 
         UpdateHealthboxAttribute(boxSpriteId, mon, HEALTHBOX_CURRENT_HP);
         UpdateHealthboxAttribute(boxSpriteId, mon, HEALTHBOX_HEALTH_BAR);
@@ -528,10 +528,10 @@ void BattleUI_UpdateHpBarGraphically(enum BattlerId battler, u32 currVal, u32 ma
     for (u32 i = 0; i < 6; i++)
         BattleUI_CopyElementToSprite(hpbarSpriteId, hpBarGfx + TILE_TO_PIXELS(pixelCountArray[i]), 2 + i, 1);
 
-    if (IsOnPlayerSide(battler) && !gBattleSpritesDataPtr->battlerData[battler].hpNumbersNoBars)
-    {
-        BattleUI_CopyElementToSprite(gSprites[hpboxSpriteId].oam.affineParam, sBWBattleUI_HPBoxEndFrames + TILE_TO_PIXELS(2), 20, 1);
-    }
+    //if (IsOnPlayerSide(battler) && !gBattleSpritesDataPtr->battlerData[battler].hpNumbersNoBars)
+    //{
+        //BattleUI_CopyElementToSprite(gSprites[hpboxSpriteId].oam.affineParam, sBWBattleUI_HPBoxEndFrames + TILE_TO_PIXELS(2), 20, 1);
+    /////}
 }
 
 void BattleUI_UpdateExpBarGraphically(enum BattlerId battler, u8 *pixelCountArray)
@@ -560,8 +560,8 @@ void SpriteCB_BWBattleUI_HPBar(struct Sprite *sprite)
     enum BattlerId battler = sprite->hBar_Data6;
     enum BattleCoordTypes coords = GetBattlerCoordsIndex(battler);
 
-    sprite->x = sBWBattleUI_HealthbarCoords[coords][battler][0] + 16;
-    sprite->y = sBWBattleUI_HealthbarCoords[coords][battler][1] + 4;
+    sprite->x = sBWBattleUI_HealthbarCoords[coords][battler][0] + 10;
+    sprite->y = sBWBattleUI_HealthbarCoords[coords][battler][1] + 5;
 
     sprite->x2 = gSprites[healthboxSpriteId].x2;
     sprite->y2 = gSprites[healthboxSpriteId].y2;
@@ -711,6 +711,7 @@ void Task_BattleUIBounceLastBallIcon(u8 taskId)
         if (sprite->sLBI_Moving) return;
         tLBI_Y2 = sprite->sLBI_Y2;
         DestroyLastUsedBallGfx(sprite);
+        break;
         // fallthrough
     case LBI_STATE_CREATE:
         gBattleStruct->ballSpriteIds[0] = AddItemIconSprite(102, 102, gBallToDisplay);
@@ -719,6 +720,7 @@ void Task_BattleUIBounceLastBallIcon(u8 taskId)
         sprite->sLBI_Y2 = tLBI_Y2;
         sprite->y2 = tLBI_Y2 - 2; // bounced up
         sprite->callback = SpriteCallbackDummy;
+        break;
         // fallthrough
     case LBI_STATE_BOUNCE_DOWN:
         if (sprite->sLBI_Moving) return;
@@ -920,6 +922,7 @@ static void Task_BattleUIHandleAbilityPopUp(u8 taskId)
         PlaySE(SE_M_HARDEN);
         BeginNormalPaletteFade(1 << (16 + sprite1->oam.paletteNum), 0, 0, 16, RGB_WHITE);
         tAPU_State = APU_STATE_FADE;
+        break;
         // fallthrough
     }
     case APU_STATE_FADE:
@@ -1095,12 +1098,12 @@ static void BattleUI_DisplayNormalMoveBox(enum BattlerId battler, struct ChooseM
             // pp
             if (gBattleResources->bufferA[battler][2] != TRUE)
             {
-                u8 *txtPtr = ConvertIntToDecimalStringN(gDisplayedStringBattle, moveInfo->currentPp[i],
+                u8 *txtPtr = ConvertIntToDecimalStringN(gDisplayedStringBattle, moveInfo->currentPP[i],
                                                         STR_CONV_MODE_RIGHT_ALIGN, 2);
                 *(txtPtr)++ = CHAR_SLASH;
-                ConvertIntToDecimalStringN(txtPtr, moveInfo->maxPp[i], STR_CONV_MODE_LEFT_ALIGN, 2);
+                ConvertIntToDecimalStringN(txtPtr, moveInfo->maxPP[i], STR_CONV_MODE_LEFT_ALIGN, 2);
 
-                u32 state = GetCurrentPpToMaxPpState(moveInfo->currentPp[i], moveInfo->maxPp[i]);
+                u32 state = GetCurrentPPToMaxPPState(moveInfo->currentPP[i], moveInfo->maxPP[i]);
                 x += GetStringRightAlignXOffset(FONT_SMALL, gDisplayedStringBattle, TILE_TO_PIXELS(12));
 
                 union TextColor clr = sBWBattleUI_TextColors[BUI_TXTCLR_MOVE_BOX];
@@ -1281,13 +1284,13 @@ static void BattleUI_DisplayZMoveBox(enum BattlerId battler, struct ChooseMoveSt
         txtPtr = ConvertIntToDecimalStringN(txtPtr, power, STR_CONV_MODE_LEFT_ALIGN, 3);
     }
 
-    bool32 showMovePp = gBattleResources->bufferA[battler][2] != TRUE || move != MOVE_NONE;
+    bool32 showMovePP = gBattleResources->bufferA[battler][2] != TRUE || move != MOVE_NONE;
 
-    u32 tile = showMovePp ? 14 : 28;
+    u32 tile = showMovePP ? 14 : 28;
     x = GetStringCenterAlignXOffset(FONT_SMALL, gDisplayedStringBattle, TILE_TO_PIXELS(tile));
     BattleUI_AddTextPrinter(windowId, FONT_SMALL, x, TILE_TO_PIXELS(3) + 2, BUI_TXTCLR_MOVE_BOX, gDisplayedStringBattle);
 
-    if (showMovePp)
+    if (showMovePP)
     {
         txtPtr = StringCopy(gDisplayedStringBattle, COMPOUND_STRING("PP: "));
         txtPtr = ConvertIntToDecimalStringN(txtPtr, 1, STR_CONV_MODE_RIGHT_ALIGN, 2);
@@ -1336,7 +1339,7 @@ static void BattleUI_UpdateHealthboxLvlText(u32 spriteId, struct Pokemon *mon)
     }
 
     u32 lvl = GetMonData(mon, MON_DATA_LEVEL);
-    u8 *strbuf = StringAppend(gDisplayedStringBattle, COMPOUND_STRING("{COLOR 8}{LV_2}{COLOR 1}"));
+    u8 *strbuf = StringAppend(gDisplayedStringBattle, COMPOUND_STRING("{COLOR 7}{LV_2}{COLOR 1}"));
     ConvertIntToDecimalStringN(strbuf, lvl, STR_CONV_MODE_LEFT_ALIGN, MAX_DIGITS(MAX_LEVEL));
 
     u32 data1 = sprite->data[1];
@@ -1348,7 +1351,7 @@ static void BattleUI_UpdateHealthboxLvlText(u32 spriteId, struct Pokemon *mon)
     u32 fontId = FONT_OUTLINED_NARROW;
     u32 x = 0;
     if (IsOnPlayerSide(battler))
-        x += TILE_TO_PIXELS(2) - 2;
+        x += TILE_TO_PIXELS(2) - 12;
 
     FillSpriteRectColor(spriteId2, x, 0, TILE_TO_PIXELS(4), TILE_TO_PIXELS(2) - 2, 0);
 
@@ -1407,7 +1410,7 @@ static void BattleUI_UpdateHealthboxStatusIcon(u32 spriteId, struct Pokemon *mon
     StringCopy(gDisplayedStringBattle, colorCode);
 
     u32 statusTileNum = 17 + IsOnPlayerSide(battler);
-    BattleUI_CopyElementToSprite(spriteId, sBWBattleUI_HPBoxEndFrames + TILE_TO_PIXELS(1), statusTileNum, BUI_FILL_ELEMENT(2));
+    //BattleUI_CopyElementToSprite(spriteId, sBWBattleUI_HPBoxEndFrames + TILE_TO_PIXELS(1), statusTileNum, BUI_FILL_ELEMENT(2));
     BattleUI_UpdateHealthboxCaughtMonIndicator(spriteId, mon);
 
     u32 status = GetMonData(mon, MON_DATA_STATUS);
@@ -1460,9 +1463,9 @@ static void BattleUI_UpdateHealthboxStatusIcon(u32 spriteId, struct Pokemon *mon
 
     u32 x;
     if (IsOnPlayerSide(battler))
-        x = TILE_TO_PIXELS(2) + 1;
+        x = TILE_TO_PIXELS(2) + 0;
     else
-        x = TILE_TO_PIXELS(1);
+        x = TILE_TO_PIXELS(1) - 1;
 
     BattleUI_AddSpriteTextPrinter(spriteId, FONT_BATTLE_UI_ELEMENTS,
         x, TILE_TO_PIXELS(2),
@@ -1485,8 +1488,8 @@ static void BattleUI_UpdateHealthboxCaughtMonIndicator(u32 spriteId, struct Poke
     if (IsOnPlayerSide(battler))
         return;
 
-    BattleUI_CopyElementToSprite(spriteId, sBWBattleUI_HPBoxEndFrames, 0, 1);
-    BattleUI_CopyElementToSprite(spriteId, sBWBattleUI_HPBoxEndFrames + TILE_TO_PIXELS(3), 8, 1);
+    //BattleUI_CopyElementToSprite(spriteId, sBWBattleUI_HPBoxEndFrames, 0, 1);
+    //BattleUI_CopyElementToSprite(spriteId, sBWBattleUI_HPBoxEndFrames + TILE_TO_PIXELS(3), 8, 1);
 
     if (GetBattlerSide(battler) == B_SIDE_OPPONENT && IsGhostBattleWithoutScope())
         return;
@@ -1506,7 +1509,7 @@ static void BattleUI_PrintSafariBallText(u32 spriteId)
     s16 data1 = sprite1->data[1], data2 = sprite2->data[1];
     sprite1->data[1] = sprite1->oam.affineParam, sprite2->data[1] = SPRITE_NONE;
 
-    CopyItemNameHandlePlural(ITEM_SAFARI_BALL, gDisplayedStringBattle, gNumSafariBalls);
+    CopyItemNameHandlePlural(ITEM_SAFARI_BALL, gDisplayedStringBattle, 0);
     BattleUI_AddSpriteTextPrinter(spriteId, FONT_OUTLINED_NARROW, TILE_TO_PIXELS(2), 0, BUI_TXTCLR_HBOX_SAFARI, gDisplayedStringBattle);
 
     sprite1->data[1] = data1, sprite2->data[1] = data2;
@@ -1521,7 +1524,7 @@ static void BattleUI_PrintNumOfSafariBallsText(u32 spriteId)
     s16 data1 = sprite1->data[1], data2 = sprite2->data[1];
     sprite1->data[1] = spriteId2, sprite2->data[1] = SPRITE_NONE;
 
-    ConvertIntToDecimalStringN(gDisplayedStringBattle, gNumSafariBalls, STR_CONV_MODE_RIGHT_ALIGN, 2);
+    ConvertIntToDecimalStringN(gDisplayedStringBattle, 0, STR_CONV_MODE_RIGHT_ALIGN, 2);
     u32 x = GetStringRightAlignXOffset(FONT_OUTLINED, gDisplayedStringBattle, TILE_TO_PIXELS(2));
 
     BattleUI_AddSpriteTextPrinter(spriteId2, FONT_OUTLINED,

@@ -358,7 +358,7 @@ static const union TextColor sBWBattleUI_TextColors[NUM_BUI_TXTCLRS] =
     [BUI_TXTCLR_HEALTHBOX] =
     {
         .foreground = 1,
-        .shadow = 3,
+        .shadow = 2,
     },
     [BUI_TXTCLR_HBOX_NAME] =
     {

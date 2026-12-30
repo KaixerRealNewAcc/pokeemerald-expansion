@@ -2725,7 +2725,6 @@ static void PrintItemOnItemPopUp(enum Item item, u8 spriteId1, u8 spriteId2)
     PrintOnAbilityPopUp(GetItemName(item), spriteId1, spriteId2, x, y, FALSE);
 }
 
-bool32 IsAnyAbilityPopUpActive(void)
 // start bwBattleUI
 //static inline bool32 IsAnyAbilityPopUpActive(void)
 bool32 IsAnyAbilityPopUpActive(void)

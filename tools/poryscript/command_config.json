@@ -57,7 +57,7 @@
     "giveegg": {
       "var_name": "VAR_RESULT"
     },
-    "checkfieldmove": {
+    "checkpartymove": {
       "var_name": "VAR_RESULT"
     },
     "choosecontestmon": {

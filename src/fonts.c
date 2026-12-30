@@ -998,5 +998,6 @@ ALIGNED(4) const u8 gFontBattleUIElementsLatinGlyphSizes[][2] =
     [CHAR_EXTRA_SYMBOL_START | CHAR_STATUS_FRZ] = { 15, 6 },
     [CHAR_EXTRA_SYMBOL_START | CHAR_STATUS_BRN] = { 15, 6 },
     [CHAR_EXTRA_SYMBOL_START | CHAR_STATUS_FBT] = { 15, 6 },
+    [CHAR_EXTRA_SYMBOL_START | CHAR_LVL_BW]     = { 15, 6 },
 };
 // End bwBattleUI

@@ -57,6 +57,8 @@
 #include "pokedex.h"
 #include "test/battle.h"
 
+#include "move.h"
+
 static void PlayerHandleLoadMonSprite(enum BattlerId battler);
 static void PlayerHandleDrawTrainerPic(enum BattlerId battler);
 static void PlayerHandleTrainerSlide(enum BattlerId battler);
@@ -879,7 +881,7 @@ void HandleInputChooseMove(enum BattlerId battler)
             {
                 if (B_SHOW_EFFECTIVENESS)
                     MoveSelectionDisplayMoveEffectiveness(CheckTargetTypeEffectiveness(battler), battler);
-                MoveSelectionDisplayPpNumber(battler);
+                MoveSelectionDisplayPPNumber(battler);
                 MoveSelectionDisplayMoveType(battler);
             }
             // end bwBattleUI
@@ -907,7 +909,7 @@ void HandleInputChooseMove(enum BattlerId battler)
             {
                 if (B_SHOW_EFFECTIVENESS)
                     MoveSelectionDisplayMoveEffectiveness(CheckTargetTypeEffectiveness(battler), battler);
-                MoveSelectionDisplayPpNumber(battler);
+                MoveSelectionDisplayPPNumber(battler);
                 MoveSelectionDisplayMoveType(battler);
             }
             // end bwBattleUI
@@ -934,7 +936,7 @@ void HandleInputChooseMove(enum BattlerId battler)
             {
                 if (B_SHOW_EFFECTIVENESS)
                     MoveSelectionDisplayMoveEffectiveness(CheckTargetTypeEffectiveness(battler), battler);
-                MoveSelectionDisplayPpNumber(battler);
+                MoveSelectionDisplayPPNumber(battler);
                 MoveSelectionDisplayMoveType(battler);
             }
             // end bwBattleUI
@@ -962,7 +964,7 @@ void HandleInputChooseMove(enum BattlerId battler)
             {
                 if (B_SHOW_EFFECTIVENESS)
                     MoveSelectionDisplayMoveEffectiveness(CheckTargetTypeEffectiveness(battler), battler);
-                MoveSelectionDisplayPpNumber(battler);
+                MoveSelectionDisplayPPNumber(battler);
                 MoveSelectionDisplayMoveType(battler);
             }
             // end bwBattleUI
@@ -2627,24 +2629,25 @@ const u8 *BattleUI_GetTypeEffectivenessSymbol(enum BattlerId battler, enum Move 
 {
     if (IsBattleMoveStatus(move)) return noIcon;
 
-    enum BattlerId battlerDef = BATTLE_OPPOSITE(battler);
+    struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
+
+    enum BattlerId battlerDef = GetOppositeBattler(battler);
     if (GetBattlerCoordsIndex(battlerDef) == BATTLE_COORDS_DOUBLES)
         battlerDef = gMultiUsePlayerCursor;
 
     if (battlerDef == 0xFF) return noIcon;
     if (!ShouldShowTypeEffectiveness(battlerDef)) return noIcon;
 
-    struct BattleContext ctx = {
-        .battlerAtk = battler,
-        .battlerDef = battlerDef,
-        .move = move,
-        .moveType = CheckDynamicMoveType(GetBattlerMon(battler), move, battler, MON_IN_BATTLE),
-        .updateFlags = FALSE,
-        .abilityAtk = GetBattlerAbility(battler),
-        .abilityDef = GetBattlerAbility(battlerDef),
-        .holdEffectAtk = GetBattlerHoldEffect(battler),
-        .holdEffectDef = GetBattlerHoldEffect(battlerDef),
-    };
+    struct DamageContext ctx = {0};
+    ctx.battlerAtk = battler;
+    ctx.battlerDef = battlerDef;
+    ctx.move = moveInfo->moves[gMoveSelectionCursor[battler]];
+    ctx.moveType = CheckDynamicMoveType(GetBattlerMon(battler), ctx.move, battler, MON_IN_BATTLE);
+    ctx.updateFlags = FALSE;
+    ctx.weather = GetWeather();
+    ctx.terrain = gFieldTimers.terrain;
+    ctx.abilities[ctx.battlerAtk] = GetBattlerAbility(battler);
+    ctx.holdEffects[ctx.battlerAtk] = GetBattlerHoldEffect(battler);
     uq4_12_t modifier = CalcTypeEffectivenessMultiplier(&ctx);
 
     if (modifier == UQ_4_12(0.0))
@@ -2672,17 +2675,6 @@ static void MoveSelectionDisplayMoveEffectiveness(u32 foeEffectiveness, enum Bat
         BattleUI_DisplayMoveBox(battler);
         return;
     }
-
-    /*
-    static const u8 noIcon[] =  _("");
-    static const u8 effectiveIcon[] =  _("{CIRCLE_HOLLOW}");
-    static const u8 extremeleyEffectiveIcon[] =  _("{STAR}");
-    static const u8 superEffectiveIcon[] =  _("{CIRCLE_DOT}");
-    static const u8 notVeryEffectiveIcon[] =  _("{TRIANGLE}");
-    static const u8 mostlyIneffectiveIcon[] =  _("{TRIANGLE_UPSIDE_DOWN}");
-    static const u8 immuneIcon[] =  _("{BIG_MULT_X}");
-    */
-
     // end bwBattleUI
 
     struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
@@ -2694,17 +2686,11 @@ static void MoveSelectionDisplayMoveEffectiveness(u32 foeEffectiveness, enum Bat
     {
         switch (foeEffectiveness)
         {
-        case EFFECTIVENESS_EXTREMELY_EFFECTIVE:
-            StringCopy(txtPtr, extremeleyEffectiveIcon);
-            break;
         case EFFECTIVENESS_SUPER_EFFECTIVE:
             StringCopy(txtPtr, superEffectiveIcon);
             break;
         case EFFECTIVENESS_NOT_VERY_EFFECTIVE:
             StringCopy(txtPtr, notVeryEffectiveIcon);
-            break;
-        case EFFECTIVENESS_MOSTLY_INEFFECTIVE:
-            StringCopy(txtPtr, mostlyIneffectiveIcon);
             break;
         case EFFECTIVENESS_NO_EFFECT:
             StringCopy(txtPtr, immuneIcon);
