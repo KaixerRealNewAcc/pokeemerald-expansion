@@ -674,31 +674,3 @@ EventScript_RunningShoesManual::
 	msgbox PlayersHouse_1F_Text_RunningShoesManual, MSGBOX_SIGN
 	end
 `
-
-script PlayersHouse_2F_Eventscript_TheClockIsWrong {
-	lock
-	msgbox("MOM: Honey can you start the clock for\nme? Thank you!")
-	applymovement(LOCALID_PLAYER, movement PlayerGoLeft { walk_left	})
-	waitmovement
-	releaseall
-	end
-}
-
-
-script PlayersHouse_1F_Eventscript_GivePlayerStarter {
-	lock
-	applymovement(LOCALID_PLAYERS_HOUSE_1F_MOM, Common_Movement_ExclamationMark)
-	waitmovement
-	msgbox("MOM: Looks whos Finnally Awake!")
-	if(checkplayergender == MALE) {	
-		applymovement(LOCALID_PLAYERS_HOUSE_1F_MOM, movement MomMaleMovement1 {walk_up *1 walk_right *6 walk_up *1})
-		waitmovement
-	} else {
-		applymovement(LOCALID_PLAYERS_HOUSE_1F_MOM, movement MomMaleMovement1 {walk_up *1 walk_left *6 walk_up *1})
-		waitmovement
-	}
-
-	msgbox("MOM: Did you sleep alright hun?\nIt's time you go on your own adventure!\lTake my Eevee with you!")
-	givemon(SPECIES_EEVEE, 5)
-
-}
